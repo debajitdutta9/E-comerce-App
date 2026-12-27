@@ -1,0 +1,48 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-shopnest}
+      MYSQL_USER: ${DB_USER:-shopnest}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-shopnest_dev_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-shopnest_root_dev_password}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - shopnest_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-shopnest}
+      DB_USER: ${DB_USER:-shopnest}
+      DB_PASSWORD: ${DB_PASSWORD:-shopnest_dev_password}
+      JWT_SECRET: ${JWT_SECRET:-SHOPNEST_LOCAL_DEVELOPMENT_ONLY_CHANGE_BEFORE_DEPLOYMENT_32_CHARS}
+      SHOPNEST_MEDIA_DIRECTORY: /app/uploads
+    ports:
+      - "${API_PORT:-8080}:8080"
+    volumes:
+      - shopnest_uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+    ports:
+      - "${WEB_PORT:-3000}:80"
+    depends_on:
+      - api
+
+volumes:
+  shopnest_mysql_data:
+  shopnest_uploads:

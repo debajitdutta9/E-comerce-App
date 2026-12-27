@@ -1,0 +1,177 @@
+metadata:
+  generated: "2026-12-27"
+  source_spec: "Client requirements in the task prompt"
+  target_plan: "plan.md"
+summary:
+  total_requirements: 13
+  covered_requirements: 13
+  missing_requirements: 0
+  coverage_percentage: 100.0
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Preserve and extend the established stack"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 and Phase-5"
+      phase_name: "Backend foundation and UI integration"
+      items:
+        - item_id: "1.1"
+          description: "Database and API foundation"
+        - item_id: "5.1"
+          description: "Routing, API client, and shared UI"
+  - req_id: "REQ-002"
+    req_description: "Seed minimum realistic demo data"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Catalog and demo data"
+      items:
+        - item_id: "2.1"
+          description: "Catalog domain and seed"
+  - req_id: "REQ-003"
+    req_description: "Build populated homepage and catalog discovery"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2 and Phase-5"
+      phase_name: "Catalog APIs and storefront"
+      items:
+        - item_id: "2.2"
+          description: "Catalog APIs"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+  - req_id: "REQ-004"
+    req_description: "Product listing, filters, detail, reviews, related items"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2 and Phase-5"
+      phase_name: "Catalog APIs and storefront"
+      items:
+        - item_id: "2.2"
+          description: "Catalog APIs"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+  - req_id: "REQ-005"
+    req_description: "Persist cart, coupons, checkout, and orders"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-3 and Phase-5"
+      phase_name: "Customer shopping"
+      items:
+        - item_id: "3.1"
+          description: "Cart, wishlist, and coupons"
+        - item_id: "3.2"
+          description: "Checkout and order lifecycle"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+  - req_id: "REQ-006"
+    req_description: "Customer identity, profile, addresses, and history"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1, Phase-3, and Phase-5"
+      phase_name: "Identity, customer shopping, and account UI"
+      items:
+        - item_id: "1.2"
+          description: "Identity and authorization"
+        - item_id: "3.2"
+          description: "Checkout and order lifecycle"
+        - item_id: "3.3"
+          description: "Reviews and account management"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+  - req_id: "REQ-007"
+    req_description: "Functional role-protected admin dashboard"
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-4 and Phase-5"
+      phase_name: "Administration"
+      items:
+        - item_id: "4.1"
+          description: "Admin APIs"
+        - item_id: "5.3"
+          description: "Admin dashboard"
+  - req_id: "REQ-008"
+    req_description: "Secure layered REST APIs and validation"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 through Phase-4"
+      phase_name: "Backend implementation"
+      items:
+        - item_id: "1.1"
+          description: "Database and API foundation"
+        - item_id: "1.2"
+          description: "Identity and authorization"
+        - item_id: "2.2"
+          description: "Catalog APIs"
+        - item_id: "3.1"
+          description: "Cart, wishlist, and coupons"
+        - item_id: "3.2"
+          description: "Checkout and order lifecycle"
+        - item_id: "4.1"
+          description: "Admin APIs"
+  - req_id: "REQ-009"
+    req_description: "Normalized relational schema and persistence"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 through Phase-4"
+      phase_name: "Persistent domain foundation"
+      items:
+        - item_id: "1.1"
+          description: "Database and API foundation"
+        - item_id: "2.1"
+          description: "Catalog domain and seed"
+        - item_id: "3.1"
+          description: "Cart, wishlist, and coupons"
+        - item_id: "3.2"
+          description: "Checkout and order lifecycle"
+        - item_id: "4.1"
+          description: "Admin APIs"
+  - req_id: "REQ-010"
+    req_description: "Seed and display demo credentials safely"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 and Phase-5"
+      phase_name: "Identity and account UI"
+      items:
+        - item_id: "1.2"
+          description: "Identity and authorization"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+  - req_id: "REQ-011"
+    req_description: "Docker, environment configuration, and setup docs"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1 and Phase-6"
+      phase_name: "Foundation and delivery"
+      items:
+        - item_id: "1.1"
+          description: "Database and API foundation"
+        - item_id: "6.1"
+          description: "End-to-end validation and documentation"
+  - req_id: "REQ-012"
+    req_description: "Validate APIs, UI, authorization, and core journeys"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-6"
+      phase_name: "Verification and delivery"
+      items:
+        - item_id: "6.1"
+          description: "End-to-end validation and documentation"
+  - req_id: "REQ-013"
+    req_description: "Maintain responsive, polished UX and clear states"
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-5"
+      phase_name: "Responsive application UI"
+      items:
+        - item_id: "5.1"
+          description: "Routing, API client, and shared UI"
+        - item_id: "5.2"
+          description: "Customer storefront and shopping flows"
+        - item_id: "5.3"
+          description: "Admin dashboard"
+missing_requirements: []
+orphan_plan_items: []
+validation:
+  passed: true
+  errors: []
+  warnings: []
