@@ -5,11 +5,11 @@ on:
   push:
     branches:
       - dev
-      - main
+      - Master
   pull_request:
     branches:
       - dev
-      - main
+      - Master
   workflow_dispatch:
 
 permissions:
