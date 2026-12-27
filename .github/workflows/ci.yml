@@ -72,12 +72,18 @@ jobs:
         working-directory: backend
         run: mvn -B package -DskipTests
 
+
   docker:
-    name: Docker Image Validation
+    name: Docker Build and Publish
     runs-on: ubuntu-latest
+
     needs:
       - frontend
       - backend
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout Repository
@@ -86,16 +92,31 @@ jobs:
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Backend Image
+      # Login only for pushes to dev or main
+      - name: Login to Docker Hub
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Build and optionally push Backend
+      - name: Build and Push Backend
         uses: docker/build-push-action@v6
         with:
           context: ./backend
-          push: false
-          tags: shopnest-api:ci
+          push: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') }}
+          tags: |
+            debajit9/ecommerce-backend:latest
+            debajit9/ecommerce-backend:sha-${{ github.sha }}
 
-      - name: Build Frontend Image
+      # Build and optionally push Frontend
+      - name: Build and Push Frontend
         uses: docker/build-push-action@v6
         with:
           context: ./frontend
-          push: false
-          tags: shopnest-web:ci
+          push: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') }}
+          tags: |
+            debajit9/ecommerce-frontend:latest
+            debajit9/ecommerce-frontend:sha-${{ github.sha }}
+
